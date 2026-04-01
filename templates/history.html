@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CP-Detect AI | History</title>
+<link rel="stylesheet" href="/static/css/main.css">
+<style>
+.risk-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.risk-dot.High{background:var(--red);box-shadow:0 0 5px var(--red);}
+.risk-dot.Moderate{background:var(--yellow);box-shadow:0 0 5px var(--yellow);}
+.risk-dot.Low{background:var(--green);box-shadow:0 0 5px var(--green);}
+.filter-bar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.filter-btn{padding:6px 14px;border-radius:20px;border:1px solid var(--border2);background:var(--surface2);color:var(--text-sub);font-size:12px;cursor:pointer;}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<div class="app-layout">
+
+<!-- SIDEBAR SAME -->
+<nav class="sidenav" id="sidenav">
+...
+</nav>
+
+<div class="main-content">
+
+<div class="topbar">
+    <div style="display:flex;align-items:center;gap:14px;">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title">Analysis <span>History</span></div>
+    </div>
+</div>
+
+<div class="page-body fade-in">
+
+<!-- FILTER -->
+<div class="filter-bar">
+    <button class="filter-btn active" onclick="filterTable('all',this)">All ({{ history|length }})</button>
+    <button class="filter-btn" onclick="filterTable('High',this)">🔴 High</button>
+    <button class="filter-btn" onclick="filterTable('Moderate',this)">🟡 Moderate</button>
+    <button class="filter-btn" onclick="filterTable('Low',this)">🟢 Normal</button>
+</div>
+
+<div class="card">
+<div class="card-header">
+    <div class="card-title">📜 All Records</div>
+</div>
+
+{% if history %}
+
+<!-- 🔥 FORM START -->
+<form method="POST" action="/delete-selected">
+
+<button type="submit"
+    style="background:#ef4444;color:white;padding:8px 12px;border:none;border-radius:6px;margin-bottom:15px;">
+    🗑 Delete Selected
+</button>
+
+<div style="overflow-x:auto;">
+<table class="data-table" id="histTable">
+
+<thead>
+<tr>
+<th>Select</th>
+<th>Risk</th>
+<th>Infant ID</th>
+<th>Age</th>
+<th>Date</th>
+<th>Time</th>
+<th>CP Type</th>
+<th>Doctor</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+{% for r in history %}
+<tr data-risk="{{ r.risk_level }}">
+
+<td>
+<input type="checkbox" name="record_ids" value="{{ r.id }}">
+</td>
+
+<td><span class="risk-dot {{ r.risk_level }}"></span></td>
+<td>{{ r.infant_id }}</td>
+<td>{{ r.age }}</td>
+<td>{{ r.date }}</td>
+<td>{{ r.time }}</td>
+<td>{{ r.cp_type }}</td>
+<td>{{ r.doctor }}</td>
+
+<td>
+<a href="/suggestions/{{ r.id }}" class="btn btn-sm">View</a>
+</td>
+
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+</div>
+
+</form>
+<!-- 🔥 FORM END -->
+
+{% else %}
+<p>No records found</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+
+<script>
+function toggleSidebar(){
+    document.getElementById('sidenav').classList.toggle('open');
+}
+function closeSidebar(){
+    document.getElementById('sidenav').classList.remove('open');
+}
+
+function filterTable(risk,btn){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('#histTable tbody tr').forEach(row=>{
+        row.style.display=(risk==='all'||row.dataset.risk===risk)?'':'none';
+    });
+}
+</script>
+
+</body>
+</html>

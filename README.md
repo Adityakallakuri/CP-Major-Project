@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CP-Detect AI
 ## Early Prediction of Infant Cerebral Palsy Using Pose Estimation
 
@@ -110,3 +111,7 @@ python models/train_lstm.py
 ## ⚠️ Disclaimer
 This is an early screening research tool. Not FDA/CE cleared.
 All results must be verified by a qualified Pediatric Neurologist.
+=======
+# CP-Major-Project
+Early Prediction of Infant Cerebral Palsy Project (In Progress)
+>>>>>>> 58621cff15eba5f5bdeac9c32f59fcb39f686feb
